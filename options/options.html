@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainview</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <h1>Plainview</h1>
+    <label class="switch master" title="Turn everything on or off">
+      <input type="checkbox" id="enabled"><span class="track"></span><span class="sr">Enabled</span>
+    </label>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Sites"></div>
+  <input type="search" id="q" placeholder="Search all settings" autocomplete="off" aria-label="Search all settings">
+  <p id="count" class="muted" aria-live="polite"></p>
+</header>
+<main>
+  <div class="sitebar" id="sitebar">
+    <label class="site-on"><span class="switch"><input type="checkbox" id="siteOn"><span class="track"></span></span><span id="siteOnLabel"></span></label>
+    <div class="presets" role="group" aria-label="Presets">
+      <button type="button" class="quiet" data-level="1">Light</button>
+      <button type="button" class="quiet" data-level="2">Recommended</button>
+      <button type="button" class="quiet" data-level="3">Strict</button>
+    </div>
+  </div>
+  <p id="presetNote" class="muted" role="status" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+<section class="tools" aria-labelledby="tools-h">
+  <h2 id="tools-h">Import and export</h2>
+  <div class="row-buttons">
+    <button type="button" id="export">Export my settings</button>
+    <label class="button">Import my settings<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <button type="button" id="reset" class="quiet">Reset to defaults</button>
+  </div>
+  <div id="report" role="status" aria-live="polite"></div>
+</section>
+<script src="../src/settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
