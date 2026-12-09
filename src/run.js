@@ -105,6 +105,10 @@ html[pv-search="pin"] .pv-own,html[pv-search="own"] .pv-slot{display:none}
 
   function searchOff() { root.removeAttribute('pv-search'); }
 
+  // A login wall (the signed-out Home, or a password prompt) has a password field. Pages that replace the
+  // whole feed must not treat it as Home, or the login fields are hidden.
+  PV.loginWall = () => !!document.querySelector('input[type="password" i]');
+
   // before: element the slot goes in front of (the hidden feed). native: the site's search bar container.
   // toUrl: query -> results URL, used by our own box. Returns true when the box was just placed.
   PV.homeSearch = (active, { before, native, input, toUrl, placeholder = 'Search', height = 48 }) => {

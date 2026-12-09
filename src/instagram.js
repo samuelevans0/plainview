@@ -5,6 +5,7 @@
   const { PV } = globalThis;
 
   function page(path = location.pathname) {
+    if (PV.loginWall()) return 'login';
     if (path === '/') return 'home';
     if (/^\/reels\//.test(path)) return 'reels';
     if (path === '/explore/') return 'explore';
@@ -79,7 +80,7 @@
   PV.noAutoplay('igmedia.autoplay');
   PV.start('instagram', { page, tick(p) {
     const main = document.querySelector('main[role="main"]');
-    const feedOff = PV.on('ighome.feed') && p === 'home';
+    const feedOff = PV.on('ighome.feed') && p === 'home' && !PV.loginWall();
     PV.homeSearch(feedOff, {
       before: main && [...main.children].find(c => !c.matches('.pv-home')), native: null, input: null,
       toUrl: q => '/explore/search/keyword/?q=' + encodeURIComponent(q), placeholder: 'Search Instagram', height: 48

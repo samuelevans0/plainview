@@ -6,6 +6,7 @@
   const COL = '[role="region"][aria-label="Column body"]';
 
   function page(path = location.pathname) {
+    if (PV.loginWall()) return 'login';
     if (path === '/' || path === '/for_you') return 'home';
     if (/^\/following\/?$/.test(path)) return 'following';
     if (path === '/search' && !new URLSearchParams(location.search).has('q')) return 'search';
@@ -56,7 +57,7 @@
   PV.noAutoplay('thposts.autoplay');
   PV.start('threads', { page, tick(p) {
     const col = document.querySelector(COL);
-    const feedOff = PV.on('thhome.feed') && p === 'home';
+    const feedOff = PV.on('thhome.feed') && p === 'home' && !PV.loginWall();
     PV.homeSearch(feedOff, {
       before: col, native: null, input: null,
       toUrl: q => '/search?q=' + encodeURIComponent(q) + '&serp_type=default', placeholder: 'Search Threads', height: 48

@@ -858,7 +858,8 @@
 
   // ---------- Instagram (www.instagram.com, src/instagram.js). No stable names: parts are tagged pv-tag,
   // pv-post (feed posts) and pv-count (numbers beside icons) by src/instagram.js and the helpers in run.js.
-  // Pages: home (/), reels (/reels/...), explore (/explore/), post, profile, other.
+  // Pages: home (/), login (a login wall: signed-out Home or a password prompt), reels (/reels/...),
+  // explore (/explore/), post, profile, other.
   const IGTAG = t => `[pv-tag="ig-${t}"]`;
   const IGBTN = l => `main [role="button"]:has(> svg[aria-label="${l}"])`;
   s = add('ighome');
@@ -906,7 +907,8 @@
   s('profile', 'Hide post, follower and following counts on profiles', { run: true, hide: IGTAG('stat') });
 
   // ---------- Threads (www.threads.com, src/threads.js). Same approach as Instagram.
-  // Pages: home (/ and /for_you), following, search (no query), post, profile, other.
+  // Pages: home (/ and /for_you), login (a login wall: signed-out Home or a password prompt), following,
+  // search (no query), post, profile, other.
   const THTAG = t => `[pv-tag="th-${t}"]`;
   s = add('thhome');
   s('feed', 'Replace the For you feed with a search box', { level: 2, run: true, scope: '[ytdc-page="home"]', hide: '[role="region"][aria-label="Column body"]' });
@@ -956,7 +958,8 @@
 
   // ---------- Facebook (www.facebook.com, src/facebook.js). Generated class names: parts are tagged pv-tag,
   // feed posts pv-post (kinds: reels, pymk, ad, suggested, video) and button numbers pv-count by src/facebook.js.
-  // Pages: home (/), reels (the Reels feed), reel (one reel), search, other.
+  // Pages: home (/), login (a login wall: signed-out Home or a password prompt), reels (the Reels feed),
+  // reel (one reel), search, other.
   const FBTAG = t => `[pv-tag="fb-${t}"]`;
   const FBPOST = k => `[role="main"] [pv-post~="${k}"]`;
   s = add('fbhome');

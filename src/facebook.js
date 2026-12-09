@@ -9,7 +9,10 @@
   const BANNER = '[role="banner"]';
   const REEL_FEED = /^\/(reel|reels|watch)\/?$/;
 
+  // A login wall (signed-out Home, or a password prompt) is its own page type: nothing is hidden or
+  // replaced there, so the login fields stay usable.
   function page(path = location.pathname) {
+    if (PV.loginWall()) return 'login';
     if (path === '/' || path === '/home.php') return 'home';
     if (REEL_FEED.test(path)) return 'reels';
     if (/^\/reel\/\d+/.test(path)) return 'reel';
@@ -116,7 +119,7 @@
   PV.start('facebook', { page, tick(p) {
     if (p === 'reels' && PV.on('fbreels.block')) { PV.pauseIn(document); location.replace('/'); return; }
     const main = document.querySelector(MAIN);
-    const feedOff = PV.on('fbhome.feed') && p === 'home';
+    const feedOff = PV.on('fbhome.feed') && p === 'home' && !PV.loginWall();
     PV.homeSearch(feedOff, {
       before: main && [...main.children].find(c => !c.matches('.pv-home')), native: null, input: null,
       toUrl: q => '/search/top/?q=' + encodeURIComponent(q), placeholder: 'Search Facebook', height: 48
